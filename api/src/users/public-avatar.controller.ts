@@ -14,6 +14,7 @@ export class PublicAvatarController {
     @Res() reply: FastifyReply,
   ) {
     reply.header('Cache-Control', 'public, no-cache');
+    reply.header('Cross-Origin-Resource-Policy', 'cross-origin');
     reply.header('X-Content-Type-Options', 'nosniff');
     if (!/^[\w-]{1,64}$/.test(userId)) return reply.code(400).send();
 
